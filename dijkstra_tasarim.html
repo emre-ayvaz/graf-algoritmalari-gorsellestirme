@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dijikstra | Tasarla ve Analiz Et - NEÜ</title>
+    <link rel="icon" type="image/png" href="tittle.png?v=2">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">
+    <img src="menu_logo_mobil.png" alt="NEÜ Logo">
+</a>
+    <a href="index.html"> Ana Menü</a>
+    <a href="dijkstra.html" class="active">Dijkstra</a>
+    <a href="bellman_ford.html">Bellman-Ford</a>
+    <a href="kruskal.html">Kruskal</a>
+    <a href="prim.html">Prim</a>
+</nav>
+
+<div class="container">
+    <div class="editor-header">
+        <button onclick="window.location.href='dijkstra.html'" class="btn-back-example">← Örneğe Geri Dön</button>
+         <h2 style="margin: 0;"><b>Dijikstra: Tasarla ve Analiz Et</b></h2>
+    </div>
+
+     <div id="statusBox" class="report-section" style="margin-bottom: 20px; border-left: 5px solid #3b82f6; background: #f0f9ff; padding: 15px;">
+        <h4 style="margin:0 0 10px 0; color: #1e3a8a;">Kullanım Rehberi</h4>
+        <div id="helpText" style="font-size: 0.95rem; line-height: 1.5;">
+            1. <b>Düğüm Ekle:</b> Modu seçip ekrana tıklayın.<br>
+            2. <b>Kenar Ekle:</b> Modu seçip; bir düğümden tutup diğerine <b>sürükleyin</b>.<br>
+            3. <b>Analiz:</b> Çizim bitince analizi başlatıp adımları izleyin.
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <button id="btnNode" onclick="setMode('node')" class="mode-active">Düğüm Ekle</button>
+        <button id="btnEdge" onclick="setMode('edge')">Kenar Ekle</button>
+        <button onclick="clearCanvas()" class="btn-delete-graph">Grafı Sil</button>
+    </div>
+
+    <div class="controls">
+        <button onclick="startAnalysis()" class="btn-next">Analizi Başlat</button>
+        <button id="prevBtn" ofnclick="prevStep()" style="display:none;">Geri</button>
+        <button id="resetBtn" onclick="resetAnalysis()" style="display:none;">Sıfırla</button>
+        <button id="stepBtn" onclick="nextStep()" style="display:none;" class="btn-next">İleri</button>
+    </div>
+
+    <canvas id="canvas" width="850" height="400"></canvas>
+    
+    <div style="overflow-x: auto;"><table id="table"></table></div>
+    <div id="final-stats" class="final-stats" style="display:none;"></div>
+</div>
+
+<script src="./js/dijkstra_editor.js"></script>
+</body>
+</html>

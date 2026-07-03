@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bellman-Ford | Tasarım ve Analiz - NEÜ</title>
+    <link rel="icon" type="image/png" href="tittle.png?v=2">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">
+    <img src="menu_logo_mobil.png" alt="NEÜ Logo">
+</a>
+    <a href="index.html"> Ana Menü</a>
+    <a href="dijkstra.html">Dijkstra</a>
+    <a href="bellman_ford.html" class="active">Bellman-Ford</a>
+    <a href="kruskal.html">Kruskal</a>
+    <a href="prim.html">Prim</a>
+</nav>
+
+<div class="container" style="max-width: 98%;"> 
+    <div class="editor-header">
+        <button onclick="window.location.href='bellman_ford.html'" class="btn-back-example">← Örneğe Geri Dön</button>
+        <h2 style="margin: 0;"><b>Bellman-Ford: Tasarla ve Analiz Et</b></h2>
+    </div>
+
+    <div id="statusBox" class="report-section" style="margin-bottom: 20px; border-left: 5px solid #3b82f6; background: #f0f9ff; padding: 15px;">
+        <h4 style="margin:0 0 10px 0; color: #1e3a8a;">Kullanım Rehberi</h4>
+        <div id="helpText" style="font-size: 0.95rem; line-height: 1.5;">
+            1. <b>Düğüm Ekle:</b> Modu seçip ekrana tıklayın.<br>
+            2. <b>Kenar Ekle:</b> Modu seçip; bir düğümden tutup diğerine <b>sürükleyin</b>.<br>
+            3. <b>Analiz:</b> Çizim bitince analizi başlatıp adımları izleyin.
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <div class="canvas-area" style="flex: 1.3;">
+            
+            <div class="action-bar" style="display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 15px; margin-left: 110px;">
+                <button id="btnNode" class="tool-btn mode-active" onclick="setMode('node')"> Düğüm</button>
+                <button id="btnEdge" class="tool-btn" onclick="setMode('edge')"> Kenar</button>
+                <button onclick="clearCanvas()" class="btn-delete-graph">Ekranı Temizle</button>
+                
+                <div id="analysisControls" style="display: flex; gap: 8px; align-items: center; margin-left: 0;">
+                    <button onclick="prevStep()" class="btn-secondary">Geri</button>
+                    <button onclick="nextStep()" class="btn-next">İleri Adım</button>
+                </div>
+
+                <button id="mainRunBtn" class="btn-run" onclick="startInPlaceAnalysis()" 
+                        style="background-color: var(--neu-gold) !important; color: white !important; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                    Analizi Başlat ▶
+                </button>
+            </div>
+
+            <canvas id="designCanvas" width="850" height="550" style="background:#fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);"></canvas>
+        </div>
+
+        <div class="data-side" style="flex: 0.7;">
+            <div class="info-box">
+                <h4 style="text-align: center; margin-bottom: 10px;">Edge & Weight List</h4>
+                <div style="max-height: 180px; overflow-y: auto;">
+                    <table id="edgeTable">
+                        <thead><tr><th>Kenar</th><th>Ağırlık</th></tr></thead>
+                        <tbody id="edgeTableBody">
+                            <tr><td colspan="2" style="color:#94a3b8; font-style:italic;">Graf çizin...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4 style="text-align: center; margin-bottom: 10px;">(d) Dist Tablosu</h4>
+                <div style="overflow-x: auto;">
+                    <table id="distTable">
+                        <thead id="distHeader"></thead>
+                        <tbody id="distBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4 style="text-align: center; margin-bottom: 10px;">(P) Parent Tablosu</h4>
+                <div style="overflow-x: auto;">
+                    <table id="parentTable">
+                        <thead id="parentHeader"></thead>
+                        <tbody id="parentBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div> 
+    </div>
+</div>
+
+<script src="js/bellman_ford_tasarim.js"></script>
+</body>
+</html>

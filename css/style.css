@@ -1,0 +1,484 @@
+/* ==========================================================================
+   1. DEĞİŞKENLER VE TEMEL AYARLAR
+   ========================================================================== */
+:root {
+    --neu-dark: #0a192f;    /* Koyu Lacivert (Arka planlar ve ana metin için) */
+    --neu-accent: #334155;  /* Yardımcı koyu ton */
+    --neu-gold: #0056b3;    /* İstediğin o canlı açık mavi tonu */
+    --neu-gold-light: #e0f2fe; /* Maviye uyumlu çok açık ton (Vurgular için) */
+    --neu-white: #ffffff;   /* Saf Beyaz */
+    --bg-light: #f8fafc;    /* Sayfa genel arka planı */
+    --white: #ffffff;
+    --border: #e2e8f0;      /* Kenarlıklar için gri */
+    --danger: #ef4444;      /* Hata ve silme işlemleri için kırmızı */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+    font-family: 'Segoe UI', system-ui, sans-serif; 
+    background-color: var(--bg-light); 
+    color: var(--neu-dark);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. NAVİGASYON (Sadece Üst Menüyü Etkiler)
+   ========================================================================== */
+
+nav { 
+    background-color: var(--neu-dark); 
+    text-align: center; 
+    border-bottom: 4px solid var(--neu-gold);
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1000;
+}
+
+nav a { 
+    color: #f1f5f9; 
+    text-decoration: none; 
+    font-weight: 600; 
+    padding: 10px 20px; 
+    margin: 0 5px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border-radius: 6px 6px 0 0; /* Hover rengi için üst köşeleri oval yapar */
+}
+
+/* ÜZERİNE GELİNCE: Arka plan canlı mavi, yazı beyaz */
+nav a:hover:not(.active) { 
+    background-color: var(--neu-gold) !important; 
+    color: #ffffff !important;
+}
+
+/* AKTİF SAYFA: Arka plan canlı mavi, yazı beyaz */
+nav a.active { 
+    background-color: var(--neu-gold) !important; 
+    color: #ffffff !important;
+    border-radius: 8px 8px 0 0; 
+    height: 45px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   3. ANA SAYFA VE KONTEYNER YAPISI
+   ========================================================================== */
+.container { 
+    max-width: 1200px; 
+    margin: 40px auto; 
+    background: var(--white); 
+    padding: 30px; 
+    border-radius: 16px; 
+    box-shadow: 0 15px 35px rgba(30, 41, 59, 0.1); 
+    border-top: 5px solid var(--neu-dark);
+}
+
+.header-text {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.header-text h1 {
+    font-size: 2.4rem;
+    color: var(--neu-dark);
+    margin-bottom: 5px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 25px;
+    max-width: 800px; 
+    margin: 0 auto; 
+}
+
+.menu-item {
+    background: var(--neu-dark);
+    color: white;
+    padding: 40px 20px; 
+    text-decoration: none;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: 0.3s ease;
+    /* Alt çizgi senin canlı mavinden geliyor */
+    border-bottom: 6px solid var(--neu-gold); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-item:hover {
+    /* GÜNCEL KISIM: Arka plan canlı mavi, yazı beyaz */
+    background: var(--neu-gold) !important;
+    color: white !important; 
+    
+    transform: translateY(-5px);
+    /* Gölgeyi de mavi tona çekerek daha derinlik kattık */
+    box-shadow: 0 8px 25px rgba(0, 86, 179, 0.4);
+}
+/* ==========================================================================
+   4. BUTONLAR VE AKSİYONLAR
+   ========================================================================== */
+.controls, .action-bar { 
+    text-align: center; 
+    margin-bottom: 30px; 
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+button { 
+    padding: 10px 24px; 
+    font-weight: 700; 
+    border-radius: 8px; 
+    border: 1px solid var(--border); 
+    cursor: pointer; 
+    transition: 0.3s ease;
+    background: var(--white);
+    color: var(--neu-dark);
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+.btn-next, .btn-run { 
+    background: var(--neu-dark) !important; 
+    color: var(--white) !important; 
+    border: none !important; 
+}
+
+.btn-run { background: var(--neu-gold) !important; color: var(--neu-dark) !important; }
+
+.btn-delete-graph {
+    color: var(--danger) !important; 
+    border-color: #fca5a5 !important;
+}
+
+.mode-active { 
+    border: 2px solid var(--neu-gold) !important; 
+    background: var(--neu-gold-light) !important; 
+}
+
+/* ==========================================================================
+   5. GRAFİK (CANVAS) VE TABLOLAR
+   ========================================================================== */
+canvas, #designCanvas { 
+    background: var(--white); 
+    border: 2px solid var(--border); 
+    border-radius: 12px; 
+    display: block; 
+    margin: 20px auto; 
+    max-width: 100%;
+}
+
+#designCanvas { border: 3px dashed #cbd5e1; cursor: crosshair; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 20px; border-radius: 8px; overflow: hidden; }
+th { background: #f1f5f9; color: #475569; font-weight: 700; text-transform: uppercase; font-size: 0.75rem; }
+th, td { padding: 12px; border: 1px solid var(--border); text-align: center; }
+
+/* ==========================================================================
+   6. TASARIM ARAÇLARI PANELİ (BOZULAN KISIM DÜZELTİLDİ)
+   ========================================================================== */
+.design-container { display: flex; gap: 20px; align-items: flex-start; }
+.toolbar { 
+    flex: 1.2; 
+    background: var(--white); 
+    padding: 20px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid var(--border);
+}
+
+.tool-btn { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px;
+    padding: 12px; 
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--bg-light);
+    font-weight: 600;
+}
+
+.toolbar h4 {
+    border-bottom: 2px solid var(--neu-gold);
+    padding-bottom: 8px;
+    margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   7. BİLGİ KUTULARI VE RAPORLAR
+   ========================================================================== */
+.report-section, .editor-instructions, .instruction { 
+    margin-top: 20px; 
+    padding: 20px; 
+    background: #fffbeb; 
+    border-left: 6px solid var(--neu-gold); 
+    border-radius: 8px; 
+}
+
+.info-box { 
+    background: #f1f5f9; 
+    padding: 15px; 
+    border-radius: 12px; 
+    border: 1px solid var(--border); 
+}
+
+.final-stats {
+    margin-top: 20px;
+    padding: 15px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    color: #1e40af;
+    font-weight: bold;
+    text-align: center;
+}
+
+.editor-header { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 20px; }
+.btn-back-example { position: absolute; left: 0; background: var(--neu-accent) !important; color: white !important; font-size: 0.8rem !important; padding: 8px 16px !important; }
+
+/* Bu yapı elemanları yan yana dizilmesini sağlar */
+.main-layout { 
+    display: flex; 
+    gap: 20px; 
+    align-items: flex-start; 
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Sol taraf (Canvas ve Butonlar) */
+.canvas-area { 
+    flex: 1.5; /* Canvasa daha fazla alan ver */
+    min-width: 800px; 
+}
+
+/* Sağ taraf (Tabloların olduğu panel) */
+.data-side { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    position: sticky; 
+    top: 10px; 
+    max-width: 400px;
+}
+
+
+/* ==========================================================================
+   KRUSKAL VE BELLMAN-FORD ÖZEL BİLEŞENLERİ
+   ========================================================================== */
+
+/* Kenar ve Ağırlık Tablosu Tasarımı */
+.weight-table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.weight-table-container table {
+    margin-top: 0; /* İçerideki tabloyu sıfırla */
+}
+
+/* Kruskal için: Kuyruk (Queue) veya Kenar Sıralama Görünümü */
+.edge-list-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.edge-list-item:last-child { border-bottom: none; }
+
+.edge-list-item.processing {
+    background-color: var(--neu-gold-light);
+    font-weight: bold;
+    border-left: 4px solid var(--neu-gold);
+}
+
+.edge-list-item.accepted {
+    background-color: #dcfce7; /* Yeşilimsi arka plan */
+    color: #166534;
+}
+
+.edge-list-item.rejected {
+    background-color: #fee2e2; /* Kırmızımsı arka plan */
+    color: #991b1b;
+    text-decoration: line-through;
+}
+
+/* Bellman-Ford Gevşetme (Relaxation) Bildirimleri */
+.relax-log {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    border-left: 3px solid var(--neu-accent);
+}
+
+.relax-success {
+    background: #ecfdf5;
+    border-left-color: #10b981;
+    color: #065f46;
+}
+/* --- Kruskal Özel Tablo ve Analiz Stilleri --- */
+.weight-table-container {
+    max-height: 380px; /* Tabloyu kısalttık ki analiz kutusu altta kalmasın */
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #fff;
+}
+
+#edgeQueueTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#edgeQueueTable th {
+    background-color: #f8fafc;
+    padding: 10px;
+    font-size: 0.85rem;
+    border-bottom: 2px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#edgeQueueTable td {
+    padding: 8px 12px;
+    text-align: center;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+}
+
+/* Durum Renkleri */
+.accepted { 
+    background-color: #dcfce7 !important; 
+    border-left: 4px solid #22c55e;
+    color: #166534;
+    font-weight: bold;
+}
+
+.rejected { 
+    background-color: #fee2e2 !important; 
+    color: #991b1b; 
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Analiz Durumu Paneli (W ve w değerleri) */
+.final-stats {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-top: 10px;
+    display: none; /* JS ile açılacak */
+}
+
+.final-stats h4 { margin: 0 0 8px 0; color: #92400e; }
+.final-stats p { margin: 4px 0; font-size: 0.95rem; color: #b45309; }
+.final-stats b {
+    color: #1e293b;
+    margin-left: 5px;
+}
+
+/* Verimlilik oranı vurgusu */
+.final-stats p[style*="color:#16a34a"] {
+    background: #dcfce7;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+/* ==========================================================================
+   2. NAVİGASYON (GÜNCEL: Logo sol köşede sabit, menü ortada)
+   ========================================================================== */
+
+nav { 
+    background-color: var(--neu-dark); 
+    text-align: center; 
+    border-bottom: 4px solid var(--neu-gold);
+    height: 60px; /* Menü yüksekliği */
+    display: flex;
+    justify-content: center; /* Linkleri ortada tutar */
+    align-items: flex-end; /* Linkleri alt kenara hizalar */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1000;
+    padding: 0 20px; /* Kenarlardan boşluk */
+}
+
+/* ==========================================================================
+   NAVİGASYON LOGO (Beyaz Arka Planlı ve Sol Köşede)
+   ========================================================================== */
+
+.nav-logo {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001;
+    
+    /* Beyaz Arka Plan Ayarları */
+    background-color: #ffffff !important; 
+    padding: 4px 12px !important; 
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    border: none !important;
+}
+
+.nav-logo img {
+    height: 38px !important; 
+    width: auto !important;
+    display: block;
+}
+
+/* Logo Hover Efekti */
+.nav-logo:hover {
+    background-color: #ffffff !important; 
+    transform: translateY(-50%) scale(1.03); 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Diğer Menü Linkleri */
+nav > a:not(.nav-logo) { 
+    color: #f1f5f9; 
+    text-decoration: none; 
+    font-weight: 600; 
+    padding: 10px 20px; 
+    margin: 0 5px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border-radius: 6px 6px 0 0; 
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kruskal | Tasarla ve Analiz Et - NEÜ</title>
+    <link rel="icon" type="image/png" href="tittle.png?v=2">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">
+    <img src="menu_logo_mobil.png" alt="NEÜ Logo">
+</a>
+    <a href="index.html"> Ana Menü</a>
+    <a href="dijkstra.html">Dijkstra</a>
+    <a href="bellman_ford.html">Bellman-Ford</a>
+    <a href="kruskal.html" class="active">Kruskal</a>
+    <a href="prim.html">Prim</a>
+</nav>
+
+<div class="container" style="max-width: 98%;"> 
+    <div class="editor-header">
+        <button onclick="window.location.href='kruskal.html'" class="btn-back-example">← Örneğe Geri Dön</button>
+        <h2 style="margin: 0;"><b>Kruskal: Tasarla ve Analiz Et</b></h2>
+    </div>
+
+    <div id="statusBox" class="report-section" style="margin-bottom: 20px; border-left: 5px solid #3b82f6; background: #f0f9ff; padding: 15px;">
+        <h4 style="margin:0 0 10px 0; color: #1e3a8a;">Kullanım Rehberi</h4>
+        <div id="helpText" style="font-size: 0.95rem; line-height: 1.5;">
+            1. <b>Düğüm Ekle:</b> "Düğüm" butonu aktifken ekrana tıkla, düğümleri yerleştir.<br>
+            2. <b>Kenar Ekle:</b> "Kenar" butonu aktifken bir düğümden tutup diğerine <b>sürükle</b>.<br>
+            3. <b>Analiz:</b> Çizim bittiğinde "Analizi Başlat" butonuna bas ve MST oluşumunu izle.
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <div class="canvas-area" style="flex: 1.3;">
+           <div class="action-bar" style="display: flex; align-items: center; justify-content: flex-start; gap: 10px; margin-bottom: 15px; margin-left: 110px;">
+    <button id="btnNode" class="tool-btn mode-active" onclick="setMode('node')"> Düğüm Ekle</button>
+    <button id="btnEdge" class="tool-btn" onclick="setMode('edge')"> Kenar Ekle</button>
+    <button onclick="clearCanvas()" class="btn-delete-graph">Ekranı Temizle</button>
+    
+    <div id="analysisControls" style="display: flex; gap: 8px; align-items: center;">
+        <button onclick="prevStep()" class="btn-secondary">Geri</button>
+        <button onclick="nextStep()" class="btn-next">İleri Adım</button>
+    </div>
+
+    <button id="mainRunBtn" class="btn-run" 
+            onclick="handleStartAnalysis()" 
+            style="background-color: var(--neu-gold) !important; color: white !important; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+        Analizi Başlat ▶
+    </button>
+</div>
+
+<script>
+    function handleStartAnalysis() {
+        // Grafın tasarlanıp tasarlanmadığını kontrol eden yapı
+        if (typeof nodes === 'undefined' || nodes.length === 0) {
+            alert("Lütfen önce ekrana tıklayarak grafı tasarlayın!");
+        } else if (edges.length === 0) {
+            alert("Lütfen düğümler arasında en az bir kenar oluşturun!");
+        } else {
+            // kruskal_tasarim.js içindeki asıl analiz fonksiyonu
+            startKruskalAnalysis();
+        }
+    }
+</script>
+
+            <canvas id="designCanvas" width="800" height="500" style="background:#fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);"></canvas>
+        </div>
+
+        <div class="data-side" style="flex: 0.7;">
+            <div class="info-box">
+                <h4 style="margin-bottom: 10px; text-align: center;">Sıralı Kenar Listesi</h4>
+                <div class="weight-table-container" style="max-height: 350px;">
+                    <table id="edgeQueueTable">
+                        <thead>
+                            <tr>
+                                <th>Ağırlık (w)</th>
+                                <th>Kaynak</th>
+                                <th>Hedef</th>
+                            </tr>
+                        </thead>
+                        <tbody id="edgeListBody">
+                            <tr>
+                                <td colspan="3" style="padding: 30px; text-align:center; color:#94a3b8; font-style:italic;">
+                                    Graf tasarlanıyor...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="final-stats" class="final-stats" style="display:none; margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <div class="report-section" style="margin-top: 20px; border-left: 5px solid var(--neu-gold); background: #fffdf9; padding: 20px; border-radius: 8px;">
+     
+        
+        <div style="margin-top: 15px;">
+            <p style="font-size: 1.05rem;"><strong>MST (Minimum Spanning Tree) Nedir?</strong></p>
+            <p style="color: #475569; line-height: 1.6;">Bir grafın tüm düğümlerini birbirine bağlayan, içerisinde hiçbir döngü (cycle) barındırmayan ve toplam kenar ağırlığı en düşük olan alt graf yapısıdır.</p>
+        </div>
+
+        <div style="margin-top: 20px; border-top: 1px solid #f1f5f9; padding-top: 15px;">
+            <p><strong>Kruskal Çalışma Mantığı (Adım Adım):</strong></p>
+            <ol style="line-height: 1.8; color: #334155; margin-left: 20px;">
+                <li><strong>Sıralama:</strong> Önce tüm kenarları küçükten büyüğe dizeriz (En ucuz olanı yakalamak için).</li>
+                <li><strong>Seçim:</strong> En baştaki kenardan başlayarak sırayla ilerleriz.</li>
+                <li><strong>Döngü Kontrolü:</strong> Eğer bu kenarı eklersek bir "kapalı çevrim" oluşuyor mu? Oluşmuyorsa ekle!</li>
+                <li><strong>Bitiş Koşulu:</strong> Toplamda (Düğüm Sayısı - 1) kadar kenar seçince dururuz.</li>
+            </ol>
+        </div>
+
+        <div style="margin-top: 20px; border-top: 1px solid #f1f5f9; padding-top: 15px;">
+            <p style="margin: 5px 0;"><b>Zaman Karmaşıklığı:</b> O(E log E) - Kenarları sıralama maliyeti baskındır.</p>
+            <p style="margin: 5px 0;"><b>Alan Karmaşıklığı:</b> O(V + E) - Düğüm ve kenarların bellekte tutulması.</p>
+        </div>
+    </div>
+</div>
+
+<script src="js/kruskal_tasarim.js"></script>
+</body>
+</html>

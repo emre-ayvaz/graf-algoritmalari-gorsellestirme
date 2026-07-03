@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prim Tasarımı - NEÜ</title>
+    
+    <link rel="icon" type="image/png" href="tittle.png?v=2">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">
+    <img src="menu_logo_mobil.png" alt="NEÜ Logo">
+</a>
+
+    <a href="index.html"> Ana Menü</a>
+    <a href="dijkstra.html">Dijkstra</a>
+    <a href="bellman_ford.html">Bellman-Ford</a>
+    <a href="kruskal.html">Kruskal</a>
+    <a href="prim.html" class="active">Prim</a>
+</nav>
+
+<div class="container" style="max-width: 98%;"> 
+    
+    <div class="top-bar" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: -30px; padding: 10px 0;">
+        <button onclick="window.location.href='prim.html'" class="btn-back-top">← Örneğe Geri Dön</button>
+        
+        <div class="header-text">
+            <h2><b>Prim Algoritması: Tasarla ve Analiz Et</b></h2>
+            <p>Kendi Grafını Oluştur ve MST Analizini İzle</p>
+        </div>
+    </div>
+
+    <div class="guide-box" style="background: #f0f9ff; padding: 15px 20px; border-radius: 8px; border: 1px solid #bae6fd; border-left: 5px solid #3b82f6; margin-bottom: 25px;">
+        <h4 style="color: #1e3a8a; margin: 0 0 10px 0;">Kullanım Rehberi</h4>
+        <ol style="margin: 0; padding-left: 20px; font-size: 0.95rem; line-height: 1.6;">
+            <li><b>Düğüm Ekle:</b> Buton aktifken ekrana tıkla, düğümleri yerleştir.</li>
+            <li><b>Kenar Ekle:</b> Buton aktifken bir düğümden tutup diğerine <b>sürükle</b>.</li>
+            <li><b>Analiz:</b> Çizim bittiğinde "Analizi Başlat" butonuna bas ve MST oluşumunu izle.</li>
+        </ol>
+    </div>
+
+    <div class="main-layout">
+        <div class="canvas-area">
+            
+            <div class="controls-wrapper" style="display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 20px; margin-left: 230px;">
+                <button id="btnNode" class="btn-custom btn-node-active" onclick="setMode('addNode')" style="padding: 8px 14px; font-size: 0.9rem;">Düğüm Ekle</button>
+                <button id="btnEdge" class="btn-custom btn-gray" onclick="setMode('addEdge')" style="padding: 8px 14px; font-size: 0.9rem;">Kenar Ekle</button>
+                <button class="btn-custom btn-clear-red" onclick="clearCanvas()" style="padding: 8px 14px; font-size: 0.9rem; background-color: #ef4444; color: white; border: none;">Ekranı Temizle</button>
+
+                <div style="width: 10px;"></div>
+
+                <button class="btn-custom btn-gray" onclick="prevStep()" style="padding: 8px 14px; font-size: 0.9rem;">Geri</button>
+                <button class="btn-custom btn-dark" onclick="checkNextStep()" style="padding: 8px 14px; font-size: 0.9rem;">İleri Adım</button>
+
+                <button class="btn-custom btn-start-gold" onclick="startPrim()" 
+                        style="background-color: var(--neu-gold) !important; color: white !important; border: none; padding: 9px 16px; border-radius: 8px; font-weight: bold; font-size: 0.9rem;">
+                    Analizi Başlat ▶
+                </button>
+            </div>
+            
+            <canvas id="canvas" width="800" height="480" style="background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.05);"></canvas>
+            
+            <div class="report-section" style="margin-top: 20px; border-left: 5px solid var(--neu-gold); background: #fffdf9; padding: 20px; border-radius: 8px;">
+                <h3 style="margin-top: 0; color: #1e293b; border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">Çalışma Mantığı</h3>
+                <p style="line-height: 1.8; color: #334155; margin-top: 10px;">
+                    <b>1-)</b> Graftaki rastgele bir verteksden başla.<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;— Başlangıç verteksini <span style="color: #16a34a; font-weight: bold;">Gidilen</span> olarak işaretle.<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;—  Diğer verteksleri <span style="color: #dc2626;  font-weight: bold;">Gidilmeyen</span> olarak işaretle.<br>
+                    <b>2-)</b> <span style="color: #16a34a; font-weight: bold;">Gidilen</span> vertekslerden <span style="color: #dc2626; font-weight: bold;">Gidilmeyen</span> vertekslere ulaşan min maliyetli kenarı bul.<br>
+                    <b>3-)</b> Minimum maliyetli kenarın ucundaki verteksi <span style="color: #16a34a; font-weight: bold;">Gidilen</span> olarak işaretle.<br>
+                    <b>4-)</b> Bütün verteksler <span style="color: #16a34a; font-weight: bold;">Gidilen</span> oluncaya kadar devam et.
+                </p>
+            </div>
+        </div>
+
+        <div class="data-side">
+            <div class="info-box">
+                <h4 class="text-center">Edge & Weight List</h4>
+                <div class="weight-table-container">
+                    <table id="primTable">
+                        <thead>
+                            <tr><th>Adım</th><th>Kenar</th><th>Maliyet</th></tr>
+                        </thead>
+                        <tbody id="edgeListBody">
+                            <tr><td colspan="3" class="text-italic">Tasarım bekleniyor...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="final-stats">
+                <div class="status-card">
+                    <h3>Analiz Durumu</h3>
+                    <p>Analiz henüz başlatılmadı.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function checkNextStep() {
+        if (typeof stepIndex === 'undefined' || stepIndex === -1) {
+            alert("Önce analizi başlatın!");
+        } else {
+            if (typeof nextStep === 'function') nextStep();
+        }
+    }
+</script>
+<script src="js/prim_tasarim.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prim Algoritması Görsel Analizi - NEÜ</title>
+    <link rel="icon" type="image/png" href="tittle.png?v=2">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">
+    <img src="menu_logo_mobil.png" alt="NEÜ Logo">
+</a>
+    <a href="index.html"> Ana Menü</a>
+    <a href="dijkstra.html">Dijkstra</a>
+    <a href="bellman_ford.html">Bellman-Ford</a>
+    <a href="kruskal.html">Kruskal</a>
+    <a href="prim.html" class="active">Prim</a>
+</nav>
+
+
+    <div class="container" style="max-width: 98%;"> 
+    <h1 style="text-align: center; ">Prim Algoritması </h1>
+    
+    <div class="header-text" style="text-align: center; margin-bottom: 2px;">
+        <p>Minimum Spanning Tree (MST) - Düğüm Odaklı Yaklaşım</p>
+    </div>
+
+    <div class="main-layout">
+        
+        <div class="canvas-area" style="flex: 1.3;">
+            <div class="controls" style="margin-bottom: 15px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-left: 260px;">
+    
+    <button onclick="startPrim()" class="btn-run" style="background-color: var(--neu-gold) !important; color: white !important; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+        Analizi Başlat ▶
+    </button>
+
+    <button onclick="prevStep()" class="btn-secondary">Geri</button>
+    <button onclick="checkNextStep()" class="btn-next">İleri Adım</button>
+    
+    <a href="prim_tasarim.html" style="text-decoration: none;">
+        <button class="btn-design" style="background:var(--neu-gold) !important; border:none; color:white !important; font-weight: bold; padding: 10px 18px; border-radius: 8px; cursor: pointer;">
+            Kendi Grafını Tasarla
+        </button>
+    </a>
+</div>
+            
+            <canvas id="canvas" width="800" height="480" style="background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.05);"></canvas>
+            
+            <div class="report-section" style="margin-top: 20px; border-left: 5px solid var(--neu-gold); background: #fffdf9; padding: 20px; border-radius: 8px;">
+                <h3 style="margin-top: 0; color: #1e293b; border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">Çalışma Mantığı</h3>
+                <div style="margin-top: 10px;">
+                    <p style="line-height: 1.8; color: #334155;">
+                        <b>1-)</b> Graftaki rastgele bir verteksden başla.<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;— Başlangıç verteksini <span style="color: #16a34a; font-weight: bold;">Gidilen</span> olarak işaretle.<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;— Diğer verteksleri <span style="color: #dc2626; font-weight: bold;">Gidilmeyen</span> olarak işaretle.<br>
+                        <b>2-)</b> <span style="color: #16a34a; font-weight: bold;">Gidilen</span> vertekslerden <span style="color: #dc2626; font-weight: bold;">Gidilmeyen</span> vertekslere ulaşan ve grafta cycle oluşturmayan min maliyetli kenarı bul.<br>
+                        <b>3-)</b> Minimum maliyetli kenarın <span style="color: #dc2626; font-weight: bold;">Gidilmeyen</span> verteksini <span style="color: #16a34a; font-weight: bold;">Gidilen</span> olarak işaretle.<br>
+                        <b>4-)</b> Bütün verteksler <span style="color: #16a34a; font-weight: bold;">Gidilen</span> oluncaya kadar 2. ve 3. adımı tekrar et.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-side" style="flex: 0.7; display: flex; flex-direction: column; gap: 15px;">
+            
+            <div class="info-box">
+                <h4>Edge & Weight List</h4>
+                <div class="weight-table-container" style="max-height: 300px;">
+                    <table id="primTable">
+                        <thead>
+                            <tr>
+                                <th>Adım</th>
+                                <th>Kenar</th>
+                                <th>Maliyet (w)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="edgeListBody">
+                            <tr><td colspan="3" style="text-align:center; padding:20px; color:#94a3b8;">Analiz bekleniyor...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="final-stats">
+                <div style="background: #fffdf9; padding: 20px; border-radius: 12px; border: 1px solid #fde68a; border-left: 6px solid #f59e0b; text-align:center;">
+                    <h3 style="color:#92400e; margin:0; font-size:1.2rem;">Analiz Durumu</h3>
+                    <p style="color:#94a3b8; font-style:italic; margin-top:10px;">Analiz henüz başlatılmadı.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * // İLERİ ADIM KONTROLÜ
+     * // Analiz başlamadan ileri gidilmesini engeller ve uyarı verir.
+     */
+    function checkNextStep() {
+        if (typeof stepIndex === 'undefined' || stepIndex === -1) {
+            alert("Önce analizi başlatın!");
+        } else {
+            nextStep();
+        }
+    }
+</script>
+
+<script src="js/prim.js"></script>
+</body>
+</html>

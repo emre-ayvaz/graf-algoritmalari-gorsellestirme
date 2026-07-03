@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dijkstra Algoritması - NEÜ</title>
+    <link rel="icon" type="image/png" href="tittle.png?v=2">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">
+    <img src="menu_logo_mobil.png" alt="NEÜ Logo">
+</a>
+    <a href="index.html"> Ana Menü</a>
+    <a href="dijkstra.html" class="active">Dijkstra</a>
+    <a href="bellman_ford.html">Bellman-Ford</a>
+    <a href="kruskal.html">Kruskal</a>
+    <a href="prim.html">Prim</a>
+</nav>
+
+<div class="container">
+    <h1 style="text-align: center; margin-bottom: 25px;">Dijkstra Algoritması</h1>
+
+ <div class="controls">
+    <button onclick="prevStep()">Geri</button>
+    <button onclick="reset()">Sıfırla</button>
+    <button onclick="nextStep()" class="btn-next">İleri</button>
+    <a href="dijkstra_tasarim.html">
+    <button style="background: var(--neu-gold); border: none; color: white !important; cursor: pointer; font-weight: bold; padding: 10px 20px; border-radius: 8px;">
+        Kendi Grafını Tasarla
+    </button>
+</a>
+</div>
+
+    <canvas id="canvas" width="850" height="380"></canvas>
+    
+    <div style="overflow-x: auto;">
+        <table id="table"></table>
+    </div>
+
+<div class="report-section">
+    <h3>Algoritma Analizi </h3>
+    <p>
+        <b>1. Başlatma:</b> Başlangıç düğümü mesafesi 0, diğerleri <code>Infinity</code> (∞) yapılır.<br>
+        <b>2. Seçim:</b> Ziyaret edilmemiş düğümler arasından mesafesi <b>minimum</b> olan seçilir.<br>
+        <b>3. Yol İyileştirme (Güncelleme):</b> Eğer yeni bulunan yol mevcut mesafeden daha kısaysa, düğümün mesafesi ve ebeveyni güncellenir.<br>
+        <b>4. Karmaşıklık:</b> O(V²) | <b>Mantık:</b> Greedy (Açgözlü) Yaklaşım.
+    </p>
+    <div id="final-stats" class="final-stats" style="display:none;"></div>
+</div>
+
+<script src="js/dijkstra.js"></script>
+</body>
+</html>

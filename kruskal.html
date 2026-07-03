@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kruskal Algoritması - NEÜ</title>
+    <link rel="icon" type="image/png" href="tittle.png?v=2">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">
+    <img src="menu_logo_mobil.png" alt="NEÜ Logo">
+</a>
+    <a href="index.html"> Ana Menü</a>
+    <a href="dijkstra.html">Dijkstra</a>
+    <a href="bellman_ford.html">Bellman-Ford</a>
+    <a href="kruskal.html" class="active">Kruskal</a>
+    <a href="prim.html">Prim</a>
+</nav>
+
+<div class="container" style="max-width: 98%;"> 
+    <h1 style="text-align: center; ">Kruskal Algoritması</h1>
+    
+    <div class="header-text" style="text-align: center; margin-bottom: 2px;">
+        <p>Minimum Spanning Tree (MST) Analizi</p>
+    </div>
+
+    <div class="main-layout">
+        
+        <div class="canvas-area" style="flex: 1.2;">
+            <div class="action-bar" style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px;">
+                <button id="startBtn" onclick="startKruskal(); window.isKruskalStarted = true;" class="btn-run" style="background-color: var(--neu-gold) !important; color: white !important; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                    Analizi Başlat ▶
+                </button>
+                
+                <div id="analysisControls" style="display: flex; align-items: center; gap: 10px;">
+                    <button onclick="if(window.isKruskalStarted){ prevStep(); } else { alert('Analiz henüz başlamadı.'); }" class="btn-secondary">Geri</button>
+                    <button onclick="if(window.isKruskalStarted){ nextStep(); } else { alert('Lütfen önce Analizi Başlat butonuna basarak algoritmayı tetikleyin!'); }" class="btn-next">İleri Adım</button>
+                    
+                    <button onclick="window.location.href='kruskal_tasarim.html'" 
+                            style="background-color: var(--neu-gold); color: white !important; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; transition: 0.3s;">
+                         Kendi Grafını Tasarla
+                    </button>
+                </div>
+            </div>
+            
+            <canvas id="canvas" width="750" height="480" style="background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;"></canvas>
+            
+            <div id="theoryBox" class="report-section" style="margin-top: 20px;">
+                
+                <p style="margin-top: 10px;"><b>MST (Minimum Spanning Tree) Nedir?</b><br>
+                Bir grafın tüm düğümlerini birbirine bağlayan, içerisinde hiçbir döngü (cycle) barındırmayan ve toplam kenar ağırlığı en düşük olan alt graf yapısıdır.</p>
+                
+                <p style="margin-top: 10px;"><b>Kruskal Çalışma Mantığı:</b><br>
+                1. <b>Kenarları Sırala:</b> Tüm kenarları ağırlıklarına göre küçükten büyüğe sırala.<br>
+                2. <b>Seçim Yap:</b> En küçük ağırlıklı kenardan başlayarak sırayla ilerle.<br>
+                3. <b>Döngü Kontrolü:</b> Eğer kenar bir döngü (cycle) oluşturmuyorsa MST'ye <b>ekle!</b><br>
+                4. <b>Bitiş:</b> Toplam n-1 kenar elde edilene kadar bu işleme devam et.</p>
+                
+                <p style="margin-top: 10px;"><b>Zaman Karmaşıklığı:</b> O(E log E) | <b>Alan Karmaşıklığı:</b> O(V + E)</p>
+            </div>
+        </div>
+
+        <div class="data-side" style="flex: 0.8; display: flex; flex-direction: column; gap: 10px;">
+            
+            <div class="info-box" style="flex: 0 1 auto; max-height: 400px; display: flex; flex-direction: column;">
+                <h4 style="margin-bottom: 10px; text-align: center;">Sıralı Kenar Listesi</h4>
+                <div class="weight-table-container">
+                    <table id="edgeQueueTable">
+                        <thead>
+                            <tr>
+                                <th>Ağırlık (w)</th>
+                                <th>Kaynak</th>
+                                <th>Hedef</th>
+                            </tr>
+                        </thead>
+                        <tbody id="edgeListBody">
+                            <tr><td colspan="3" style="text-align:center; padding: 20px;">Analizi başlatın...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="statusBox">
+                <p style="background-color: #f0f9ff; border-left: 4px solid #0056b3; padding: 12px; margin: 0; font-size: 0.9rem; color: #0c4a6e; border-radius: 0 8px 8px 0;">
+                    <strong>Bilgi:</strong> Analiz başladığında, sistem öncelikle graf üzerindeki tüm kenarları ağırlıklarına göre küçükten büyüğe sıralar.
+                </p>
+            </div>
+            
+            <div id="final-stats" class="final-stats"></div>
+        </div>
+    </div>
+</div>
+
+<script>window.isKruskalStarted = false;</script>
+<script src="js/kruskal.js"></script>
+</body>
+</html>
